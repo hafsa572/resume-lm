@@ -3,7 +3,7 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { login, signup } from "@/app/auth/login/actions";
+import { login } from "@/app/auth/login/actions";
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
 
@@ -17,41 +17,23 @@ export function LoginForm() {
   function SubmitButton({ setError }: SubmitButtonProps) {
     const { pending } = useFormStatus();
     return (
-      <div className="flex gap-4">
-        <Button 
-          type="submit" 
-          onClick={async (e) => {
-            e.preventDefault();
-            const form = e.currentTarget.form;
-            if (!form) return;
-            const formData = new FormData(form);
-            const result = await login(formData);
-            if (!result.success) {
-              setError("Invalid credentials");
-            }
-          }} 
-          disabled={pending}
-        >
-          Log in
-        </Button>
-        <Button 
-          type="submit" 
-          onClick={async (e) => {
-            e.preventDefault();
-            const form = e.currentTarget.form;
-            if (!form) return;
-            const formData = new FormData(form);
-            const result = await signup(formData);
-            if (!result.success) {
-              setError("Email already exists or invalid credentials");
-            }
-          }}
-          variant="outline" 
-          disabled={pending}
-        >
-          Sign up
-        </Button>
-      </div>
+      <Button 
+        type="submit" 
+        onClick={async (e) => {
+          e.preventDefault();
+          const form = e.currentTarget.form;
+          if (!form) return;
+          const formData = new FormData(form);
+          const result = await login(formData);
+          if (!result.success) {
+            setError("Invalid credentials");
+          }
+        }} 
+        disabled={pending}
+        className="w-full"
+      >
+        Sign In
+      </Button>
     );
   }
 
